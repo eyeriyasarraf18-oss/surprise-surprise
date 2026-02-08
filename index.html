@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Your Gift ❤️</title>
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #fff0f3; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; overflow: hidden; flex-direction: column; }
+        
+        /* Envelope Styling */
+        .envelope-wrapper { cursor: pointer; transition: 0.5s; text-align: center; }
+        .envelope { font-size: 100px; transition: transform 0.3s; }
+        .envelope:hover { transform: scale(1.1); }
+        .open-btn { margin-top: 20px; padding: 10px 20px; background: #ff4d6d; color: white; border: none; border-radius: 20px; cursor: pointer; }
+
+        /* Hidden Sections */
+        #letterSection, #finalMessage { display: none; text-align: center; z-index: 10; background: rgba(255, 255, 255, 0.9); padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        
+        h1 { color: #c9184a; }
+        .buttons { position: relative; height: 100px; margin-top: 20px; }
+        button { padding: 15px 30px; font-size: 1.2rem; border: none; border-radius: 50px; cursor: pointer; transition: 0.2s; }
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #noBtn { background-color: #adb5bd; color: white; position: absolute; }
+
+        /* Effects */
+        .falling { position: fixed; top: -50px; z-index: 1; pointer-events: none; }
+    </style>
+</head>
+<body>
+
+    <div id="envelopeSection" class="envelope-wrapper" onclick="openEnvelope()">
+        <div class="envelope">✉️</div>
+        <button class="open-btn">Open Envelope</button>
+    </div>
+
+    <div id="letterSection">
+        <h1>Hey Baby, will you be my Valentine? ❤️</h1>
+        <div class="buttons">
+            <button id="yesBtn" onclick="sayYes()">YES!</button>
+            <button id="noBtn" onmouseover="moveNo()">No</button>
+        </div>
+    </div>
+
+    <div id="finalMessage">
+        <h1>Ofc you can't say no! hehehe 💍❤️</h1>
+        <p>I love you forever!</p>
+    </div>
+
+    <script>
+        const noMessages = [
+            "You can't say no!",
+            "Do you really wanna say no??",
+            "I'm gonna kill you! 🔪",
+            "Try again, baby...",
+            "Error: 'No' is not an option.",
+            "Are you sure? Re-think this!"
+        ];
+
+        function spawnEmoji(emoji) {
+            for(let i=0; i<50; i++) {
+                const e = document.createElement('div');
+                e.innerText = emoji;
+                e.className = 'falling';
+                e.style.left = Math.random() * 100 + "vw";
+                e.style.animationDuration = (Math.random() * 3 + 2) + "s";
+                e.style.fontSize = (Math.random() * 20 + 20) + "px";
+                document.body.appendChild(e);
+                
+                let pos = -50;
+                let id = setInterval(() => {
+                    if (pos > window.innerHeight) {
+                        clearInterval(id);
+                        e.remove();
+                    } else {
+                        pos += 5;
+                        e.style.top = pos + "px";
+                    }
+                }, 20);
+            }
+        }
+
+        function openEnvelope() {
+            spawnEmoji('🌹'); // Rose explosion
+            document.getElementById('envelopeSection').style.display = 'none';
+            setTimeout(() => {
+                document.getElementById('letterSection').style.display = 'block';
+            }, 500);
+        }
+
+        function moveNo() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            
+            // Update the text to one of your funny messages
+            const randomMsg = noMessages[Math.floor(Math.random() * noMessages.length)];
+            noBtn.innerText = randomMsg;
+        }
+
+        function sayYes() {
+            document.getElementById('letterSection').style.display = 'none';
+            document.getElementById('finalMessage').style.display = 'block';
+            setInterval(() => spawnEmoji('💖'), 300); // Continuous heart shower
+            setInterval(() => spawnEmoji('🌹'), 500); // Continuous rose shower
+        }
+    </script>
+</body>
+</html>
